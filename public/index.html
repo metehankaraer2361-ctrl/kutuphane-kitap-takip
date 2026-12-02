@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kitaplık · Kütüphane Kitap Takibi</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="frame">
+      <p>Kütüphane kitap takibi</p>
+      <h1>Kitaplık</h1>
+      <p>Kitapları kaydedin ve ödünç durumunu takip edin.</p>
+    </div>
+  </header>
+  <main class="frame layout">
+    <section class="panel" aria-labelledby="form-title">
+      <h2 id="form-title">Kitap ekle</h2>
+      <form id="book-form">
+        <label for="title">Kitap adı</label>
+        <input id="title" name="title" maxlength="120" placeholder="Örn. İnce Memed" required>
+        <label for="author">Yazar</label>
+        <input id="author" name="author" maxlength="100" placeholder="Örn. Yaşar Kemal" required>
+        <label for="status">Durum</label>
+        <select id="status" name="status">
+          <option>Rafta</option>
+          <option>Ödünçte</option>
+        </select>
+        <div class="actions">
+          <button id="save" type="submit">Kitabı ekle</button>
+          <button id="cancel" type="button" class="secondary" hidden>Vazgeç</button>
+        </div>
+      </form>
+      <p id="message" role="status"></p>
+    </section>
+    <section class="panel catalogue" aria-labelledby="list-title">
+      <div class="list-heading">
+        <h2 id="list-title">Kitaplar</h2>
+        <span id="count"></span>
+      </div>
+      <label for="search">Kitap veya yazar ara</label>
+      <input id="search" type="search" placeholder="Kitap adı veya yazar">
+      <p id="list-status" role="status">Kitaplar yükleniyor…</p>
+      <ul id="books" aria-label="Kitap listesi"></ul>
+      <button id="retry" class="secondary" type="button" hidden>Yeniden yükle</button>
+    </section>
+  </main>
+</body>
+</html>
